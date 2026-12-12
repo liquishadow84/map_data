@@ -1,0 +1,506 @@
+[
+ {
+  "osm_id": "relation/21275538",
+  "name": "ناحیه ۲",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 8.579,
+  "centroid": [
+   51.40332,
+   35.80378
+  ]
+ },
+ {
+  "osm_id": "relation/21276345",
+  "name": "ناحیه ۷",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 7.171,
+  "centroid": [
+   51.43376,
+   35.79461
+  ]
+ },
+ {
+  "osm_id": "relation/21276347",
+  "name": "ناحیه ۹",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 6.72,
+  "centroid": [
+   51.50609,
+   35.79047
+  ]
+ },
+ {
+  "osm_id": "relation/11717461",
+  "name": "ناحیه ۴",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 5.224,
+  "centroid": [
+   51.45966,
+   35.81314
+  ]
+ },
+ {
+  "osm_id": "relation/21276344",
+  "name": "ناحیه ۱۰",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 4.973,
+  "centroid": [
+   51.52391,
+   35.80239
+  ]
+ },
+ {
+  "osm_id": "relation/21276046",
+  "name": "ناحیه ۵",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 4.424,
+  "centroid": [
+   51.48406,
+   35.81022
+  ]
+ },
+ {
+  "osm_id": "relation/21275733",
+  "name": "ناحیه ۳",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 3.849,
+  "centroid": [
+   51.43385,
+   35.81552
+  ]
+ },
+ {
+  "osm_id": "relation/21273565",
+  "name": "ناحیه ۱",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 3.706,
+  "centroid": [
+   51.47145,
+   35.80016
+  ]
+ },
+ {
+  "osm_id": "relation/21276346",
+  "name": "ناحیه ۶",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 3.28,
+  "centroid": [
+   51.50404,
+   35.80777
+  ]
+ },
+ {
+  "osm_id": "relation/21273713",
+  "name": "ناحیه ۸",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 3.129,
+  "centroid": [
+   51.4475,
+   35.79991
+  ]
+ },
+ {
+  "osm_id": "relation/21285779",
+  "name": "ناحیه ۲",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 0.751,
+  "centroid": [
+   51.42786,
+   35.78398
+  ]
+ },
+ {
+  "osm_id": "relation/8321870",
+  "name": "ازگل",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 5.294,
+  "centroid": [
+   51.51111,
+   35.78944
+  ]
+ },
+ {
+  "osm_id": "relation/8321844",
+  "name": "الهیه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 2.887,
+  "centroid": [
+   51.42698,
+   35.79066
+  ]
+ },
+ {
+  "osm_id": "relation/8321867",
+  "name": "شهرک نفت (البرز)",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 2.731,
+  "centroid": [
+   51.50561,
+   35.80822
+  ]
+ },
+ {
+  "osm_id": "relation/8321855",
+  "name": "ولنجک",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 2.583,
+  "centroid": [
+   51.40092,
+   35.80519
+  ]
+ },
+ {
+  "osm_id": "relation/8321856",
+  "name": "زعفرانیه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 2.537,
+  "centroid": [
+   51.41434,
+   35.80873
+  ]
+ },
+ {
+  "osm_id": "relation/8321869",
+  "name": "سوهانک",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 2.273,
+  "centroid": [
+   51.53044,
+   35.80008
+  ]
+ },
+ {
+  "osm_id": "relation/8321851",
+  "name": "حکمت",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 2.219,
+  "centroid": [
+   51.44415,
+   35.80108
+  ]
+ },
+ {
+  "osm_id": "relation/8321868",
+  "name": "شهرک محلاتی",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 2.184,
+  "centroid": [
+   51.51622,
+   35.80342
+  ]
+ },
+ {
+  "osm_id": "relation/8321866",
+  "name": "داراباد",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.9,
+  "centroid": [
+   51.49063,
+   35.81131
+  ]
+ },
+ {
+  "osm_id": "relation/8321853",
+  "name": "دیباجی - فرمانیه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.88,
+  "centroid": [
+   51.4718,
+   35.79588
+  ]
+ },
+ {
+  "osm_id": "relation/21273593",
+  "name": "دزاشیب",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.866,
+  "centroid": [
+   51.45311,
+   35.80751
+  ]
+ },
+ {
+  "osm_id": "relation/8321862",
+  "name": "کاشانک",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.808,
+  "centroid": [
+   51.4809,
+   35.80995
+  ]
+ },
+ {
+  "osm_id": "relation/8321857",
+  "name": "دربند",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.649,
+  "centroid": [
+   51.42624,
+   35.81697
+  ]
+ },
+ {
+  "osm_id": "relation/8321859",
+  "name": "امام زاده قاسم",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.593,
+  "centroid": [
+   51.43981,
+   35.81256
+  ]
+ },
+ {
+  "osm_id": "relation/8321846",
+  "name": "قیطریه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.578,
+  "centroid": [
+   51.44378,
+   35.79046
+  ]
+ },
+ {
+  "osm_id": "relation/8321830",
+  "name": "اوین",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.558,
+  "centroid": [
+   51.3933,
+   35.7988
+  ]
+ },
+ {
+  "osm_id": "relation/8321854",
+  "name": "اقدسیه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.433,
+  "centroid": [
+   51.48755,
+   35.79426
+  ]
+ },
+ {
+  "osm_id": "relation/8321861",
+  "name": "نیاوران",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.389,
+  "centroid": [
+   51.46901,
+   35.81766
+  ]
+ },
+ {
+  "osm_id": "relation/8321860",
+  "name": "جماران",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.224,
+  "centroid": [
+   51.45883,
+   35.81823
+  ]
+ },
+ {
+  "osm_id": "relation/21273592",
+  "name": "حصار بوعلی",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.139,
+  "centroid": [
+   51.46769,
+   35.80516
+  ]
+ },
+ {
+  "osm_id": "relation/8321845",
+  "name": "تجریش",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.029,
+  "centroid": [
+   51.42924,
+   35.80389
+  ]
+ },
+ {
+  "osm_id": "relation/19233197",
+  "name": "شهرک قائم",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.0,
+  "centroid": [
+   51.5263,
+   35.80673
+  ]
+ },
+ {
+  "osm_id": "relation/8321829",
+  "name": "درکه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.936,
+  "centroid": [
+   51.38431,
+   35.80369
+  ]
+ },
+ {
+  "osm_id": "relation/8321852",
+  "name": "چیذر",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.91,
+  "centroid": [
+   51.45567,
+   35.79703
+  ]
+ },
+ {
+  "osm_id": "relation/8321831",
+  "name": "محمودیه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.832,
+  "centroid": [
+   51.41262,
+   35.79567
+  ]
+ },
+ {
+  "osm_id": "relation/8321865",
+  "name": "شهرک گلها",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.732,
+  "centroid": [
+   51.49813,
+   35.80438
+  ]
+ },
+ {
+  "osm_id": "relation/16078143",
+  "name": "صاحبقرانیه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.716,
+  "centroid": [
+   51.47458,
+   35.80804
+  ]
+ },
+ {
+  "osm_id": "relation/8321858",
+  "name": "گلاب دره",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.606,
+  "centroid": [
+   51.43886,
+   35.81939
+  ]
+ },
+ {
+  "osm_id": "relation/8321841",
+  "name": "باغ فردوس",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.262,
+  "centroid": [
+   51.42273,
+   35.80299
+  ]
+ },
+ {
+  "osm_id": "relation/8321842",
+  "name": "زرگنده",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.041,
+  "centroid": [
+   51.43173,
+   35.78067
+  ]
+ },
+ {
+  "osm_id": "relation/6728830",
+  "name": "منطقه ۱ شهر تهران",
+  "level": "9",
+  "place": "suburb",
+  "ref": "",
+  "share_km2": 46.466,
+  "centroid": [
+   51.46225,
+   35.8027
+  ]
+ }
+]

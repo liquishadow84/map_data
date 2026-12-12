@@ -1,6 +1,7 @@
 """Exports: Excel workbook, interactive Leaflet map, Persian HTML/MD report."""
 import csv
 import json
+import os
 import html
 from collections import Counter, defaultdict
 from datetime import date
@@ -8,9 +9,22 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment, PatternFill
 from openpyxl.utils import get_column_letter
 
-rows = list(csv.DictReader(open("out/region22_pois.csv", encoding="utf-8-sig")))
-streets = list(csv.DictReader(open("out/region22_streets.csv", encoding="utf-8-sig")))
+REGION = os.environ.get("REGION", "22")
+REGION_FA = {"22": "۲۲", "1": "۱"}[REGION]
+REL_ID = {"22": 6729506, "1": 6728830}[REGION]
+
+
+def fa(s):
+    return str(s).translate(str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹."))
+
+
+rows = list(csv.DictReader(open("out/region%s_pois.csv" % REGION, encoding="utf-8-sig")))
+streets = list(csv.DictReader(open("out/region%s_streets.csv" % REGION, encoding="utf-8-sig")))
+buildings = list(csv.DictReader(open("out/region%s_buildings.csv" % REGION, encoding="utf-8-sig")))
+road_feats = list(csv.DictReader(open("out/region%s_road_features.csv" % REGION, encoding="utf-8-sig")))
 stats = json.load(open("out/stats.json"))
+AREA_FA = fa("%.1f" % stats["area_km2"])
+CENTER_FA = "%s شمالی، %s شرقی" % (fa("%.4f" % stats["center"][0]), fa("%.4f" % stats["center"][1]))
 
 HDR = {
     "name": "نام", "name_en": "نام لاتین", "group": "گروه", "category": "نوع",
@@ -36,6 +50,9 @@ COLS = ["name", "name_en", "category", "category_raw", "lat", "lon", "addr:stree
         "wikipedia", "wikidata", "osm_id", "other_tags"]
 SCOLS = ["name", "name_en", "type", "highway", "length_m", "lanes", "surface", "oneway",
          "maxspeed", "bridge", "tunnel", "lat", "lon", "osm_id"]
+BCOLS = ["name", "name_en", "category", "category_raw", "addr:street", "addr:housenumber",
+         "area_m2", "lat", "lon", "osm_id", "other_tags"]
+RCOLS = ["name", "name_en", "category", "category_raw", "lat", "lon", "osm_id", "other_tags"]
 
 HEAD_FILL = PatternFill("solid", fgColor="1F4E78")
 HEAD_FONT = Font(color="FFFFFF", bold=True, size=11)
@@ -71,16 +88,19 @@ ws.sheet_view.rightToLeft = True
 ws.column_dimensions["A"].width = 46
 ws.column_dimensions["B"].width = 22
 ws.column_dimensions["C"].width = 22
-ws["A1"] = "استخراج داده‌های منطقه ۲۲ شهرداری تهران"
+ws["A1"] = "استخراج داده‌های منطقه %s شهرداری تهران" % REGION_FA
 ws["A1"].font = Font(bold=True, size=16, color="1F4E78")
 ws.merge_cells("A1:C1")
 meta = [
-    ("مساحت محدوده (کیلومترمربع)", "۵۸٫۲"),
-    ("مرکز تقریبی", "۳۵٫۷۴۳۳ شمالی، ۵۱٫۲۰۹۸ شرقی"),
+    ("مساحت محدوده (کیلومترمربع)", AREA_FA),
+    ("مرکز تقریبی", CENTER_FA),
+    ("مرز اداری (OSM)", "relation/%d" % REL_ID),
     ("تاریخ استخراج", date.today().isoformat()),
     ("منبع داده", "OpenStreetMap (پایگاه داده آزاد، استخراج ایران)"),
-    ("تعداد کل رکوردها", stats["total"]),
-    ("رکوردهای دارای نام", stats["named"]),
+    ("تعداد مکان دارای نام (POI)", stats["total"]),
+    ("تعداد ساختمان (لایه خام)", stats["buildings"]),
+    ("ساختمان‌های دارای نام", stats["buildings_named"]),
+    ("عارضه‌های راه (لایه خام)", stats["road_features"]),
     ("تعداد قطعه خیابان", stats["streets"]),
     ("تعداد نام خیابان یکتا", stats["street_names"]),
     ("رکوردهای دارای تلفن", stats["with_phone"]),
@@ -126,9 +146,11 @@ for g in stats["groups"]:
     data = by_group.get(g, [])
     if data:
         sheet(wb, g, COLS, data)
-sheet(wb, "همه رکوردها", COLS, rows)
+sheet(wb, "همه مکان‌های دارای نام", COLS, rows)
+sheet(wb, "ساختمان‌ها", BCOLS, buildings)
 sheet(wb, "خیابان‌ها", SCOLS, streets)
-wb.save("out/region22_pois.xlsx")
+sheet(wb, "عارضه‌های راه", RCOLS, road_feats)
+wb.save("out/region%s_pois.xlsx" % REGION)
 print("xlsx sheets:", len(wb.sheetnames))
 
 # ---------------------------------------------------------------- map
@@ -140,12 +162,12 @@ colors = ["#e6194b", "#3cb44b", "#ffe119", "#4363d8", "#f58231", "#911eb4", "#46
           "#f032e6", "#bcf60c", "#fabebe", "#008080", "#e6beff", "#9a6324", "#fffac8",
           "#800000", "#aaffc3", "#808000", "#ffd8b1", "#000075", "#808080"]
 cmap = {g: colors[i % len(colors)] for i, g in enumerate(groups)}
-boundary = json.load(open("data/boundary_22.geojson"))
+boundary = json.load(open("data/boundary_%s.geojson" % REGION))
 
 map_html = """<!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نقشه داده‌های منطقه ۲۲ تهران</title>
+<title>نقشه داده‌های منطقه __RFA__ تهران</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
@@ -160,13 +182,13 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 .pop{font-size:12px;line-height:1.7}
 .pop b{font-size:13px}
 </style></head><body>
-<div id="head"><b>داده‌های منطقه ۲۲ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع: OpenStreetMap</div>
+<div id="head"><b>داده‌های منطقه __RFA__ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع: OpenStreetMap</div>
 <div id="bar"></div><div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 var DATA=__DATA__, COL=__COL__, BD=__BD__;
-var map=L.map('map').setView([35.7433,51.2098],13);
+var map=L.map('map').setView(__CENTER__,13);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
 map.fitBounds(bd.getBounds());
@@ -196,8 +218,10 @@ draw();
 map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__COL__", json.dumps(cmap, ensure_ascii=False))
             .replace("__BD__", json.dumps(boundary, ensure_ascii=False))
+            .replace("__RFA__", REGION_FA)
+            .replace("__CENTER__", json.dumps(stats["center"]))
             .replace("__N__", format(len(pts), ",")))
-open("out/region22_map.html", "w", encoding="utf-8").write(map_html)
+open("out/region%s_map.html" % REGION, "w", encoding="utf-8").write(map_html)
 
 # ---------------------------------------------------------------- report
 def bar_css(n, mx):
@@ -215,7 +239,7 @@ srows = "".join(f"<tr><td>{i}</td><td>{html.escape(n)}</td><td>{round(l/1000, 2)
                 for i, (n, l) in enumerate(stats["top_streets"], 1))
 
 report = f"""<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
-<title>گزارش داده‌های منطقه ۲۲ تهران</title>
+<title>گزارش داده‌های منطقه {REGION_FA} تهران</title>
 <style>
 body{{font-family:Tahoma,sans-serif;max-width:1000px;margin:0 auto;padding:24px;line-height:1.9;color:#222}}
 h1{{color:#1f4e78;border-bottom:3px solid #1f4e78;padding-bottom:8px}}
@@ -229,19 +253,21 @@ tr:nth-child(even){{background:#f7f9fc}}
 .kpi b{{display:block;font-size:22px;color:#1f4e78}}
 .note{{background:#fff8e1;border-right:4px solid #f0ad4e;padding:12px 16px;border-radius:4px}}
 </style></head><body>
-<h1>استخراج داده‌های منطقه ۲۲ شهرداری تهران</h1>
+<h1>استخراج داده‌های منطقه {REGION_FA} شهرداری تهران</h1>
 <p>تاریخ تهیه: {date.today().isoformat()} — منبع: OpenStreetMap</p>
 <div class="kpi">
-<div><b>{stats['total']:,}</b>رکورد کل</div>
-<div><b>{stats['named']:,}</b>رکورد دارای نام</div>
+<div><b>{stats['total']:,}</b>مکان دارای نام</div>
+<div><b>{stats['buildings']:,}</b>ساختمان</div>
 <div><b>{stats['streets']:,}</b>قطعه خیابان</div>
 <div><b>{stats['street_names']:,}</b>نام خیابان یکتا</div>
-<div><b>۵۸٫۲</b>کیلومترمربع</div>
+<div><b>{AREA_FA}</b>کیلومترمربع</div>
 </div>
 <h2>۱. روش کار</h2>
 <p>داده‌ها از پایگاه داده آزاد OpenStreetMap (استخراج رسمی ایران، تاریخ به‌روزرسانی دسامبر ۲۰۲۶) گرفته شده است.
-مرز منطقه ۲۲ از رابطه اداری شماره ۶۷۲۹۵۰۶ استخراج شد و همه عوارض نقطه‌ای، خطی و سطحی که مرکز آن‌ها داخل این چندضلعی است انتخاب شدند.
-سپس داده‌ها پاک‌سازی، یکسان‌سازی و دسته‌بندی شدند.</p>
+مرز منطقه {REGION_FA} از رابطه اداری شماره {REL_ID} استخراج شد و همه عوارض نقطه‌ای، خطی و سطحی که مرکز آن‌ها داخل این چندضلعی است انتخاب شدند.
+سپس داده‌ها پاک‌سازی، یکسان‌سازی و دسته‌بندی شدند.
+لایه مکان‌ها فقط عوارض دارای نام را دارد. ساختمان‌ها و عارضه‌های راه در فایل‌های جداگانه و به‌صورت خام نگه داشته شدند
+تا با فهرست مکان‌ها قاطی نشوند.</p>
 <h2>۲. تعداد رکورد به تفکیک گروه</h2>
 <table><tr><th>گروه</th><th>تعداد</th><th>سهم</th></tr>{grows}</table>
 <h2>۳. پرتکرارترین انواع</h2>
@@ -266,12 +292,20 @@ Places API و هزینه پرداختی انجام می‌شود. داده با�
 <h2>۷. فایل‌های خروجی</h2>
 <table>
 <tr><th>فایل</th><th>محتوا</th></tr>
-<tr><td>region22_pois.xlsx</td><td>کاربرگ اکسل با شیت جداگانه برای هر گروه</td></tr>
-<tr><td>region22_pois.csv</td><td>فایل CSV همه رکوردها (UTF-8)</td></tr>
-<tr><td>region22_streets.csv</td><td>قطعات خیابان با طول و مشخصات</td></tr>
-<tr><td>region22_pois.geojson</td><td>لایه مکانی برای GIS</td></tr>
-<tr><td>region22_map.html</td><td>نقشه تعاملی با فیلتر گروه</td></tr>
+<tr><td>region{REGION}_pois.xlsx</td><td>کاربرگ اکسل با شیت جداگانه برای هر گروه</td></tr>
+<tr><td>region{REGION}_pois.csv</td><td>فقط مکان‌های دارای نام (UTF-8)</td></tr>
+<tr><td>region{REGION}_streets.csv</td><td>لایه خام قطعات خیابان با طول و مشخصات</td></tr>
+<tr><td>region{REGION}_buildings.csv</td><td>لایه خام ساختمان‌ها، شامل ساختمان‌های بی‌نام</td></tr>
+<tr><td>region{REGION}_road_features.csv</td><td>لایه خام عارضه‌های راه و علائم ترافیکی</td></tr>
+<tr><td>region{REGION}_pois.geojson</td><td>لایه مکانی مکان‌های دارای نام برای GIS</td></tr>
+<tr><td>region{REGION}_buildings.geojson</td><td>لایه مکانی ساختمان‌ها برای GIS</td></tr>
+<tr><td>region{REGION}_areas.geojson</td><td>مرز محله‌ها و نواحی داخل منطقه</td></tr>
+<tr><td>region{REGION}_report.html</td><td>همین گزارش</td></tr>
+<tr><td>region{REGION}_map.html</td><td>نقشه تعاملی با فیلتر گروه</td></tr>
+<tr><td>region{REGION}_neighbourhoods.csv</td><td>جمعیت، تعداد خدمات و خدمات به ازای جمعیت هر محله</td></tr>
+<tr><td>region{REGION}_access_points.csv</td><td>فاصله هر مکان تا نزدیک‌ترین داروخانه، مدرسه، پارک و ایستگاه</td></tr>
+<tr><td>region{REGION}_access_report.html</td><td>گزارش جمعیت و دسترسی به خدمات</td></tr>
 </table>
 </body></html>"""
-open("out/region22_report.html", "w", encoding="utf-8").write(report)
+open("out/region%s_report.html" % REGION, "w", encoding="utf-8").write(report)
 print("report + map written")

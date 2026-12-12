@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>فاصله از شبکه معابر — منطقه ۱ تهران</title>
+<style>
+body{font-family:Tahoma,sans-serif;max-width:1050px;margin:0 auto;padding:24px;line-height:1.9;color:#222}
+h1{color:#1f4e78;border-bottom:3px solid #1f4e78;padding-bottom:8px}
+h2{color:#1f4e78;margin-top:30px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0}
+th{background:#1f4e78;color:#fff;padding:7px;text-align:right}
+td{padding:6px 7px;border-bottom:1px solid #e3e3e3}
+tr:nth-child(even){background:#f7f9fc}
+.kpi{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.kpi div{background:#eef3f9;border-right:4px solid #1f4e78;padding:10px 14px;border-radius:4px;min-width:170px}
+.kpi b{display:block;font-size:21px;color:#1f4e78}
+.note{background:#fff8e1;border-right:4px solid #f0ad4e;padding:12px 16px;border-radius:4px}
+</style></head><body>
+<h1>فاصله از شبکه معابر — منطقه ۱ تهران</h1>
+<p>تاریخ: 2026-12-12 — منبع معابر و خدمات: OpenStreetMap</p>
+<div class="kpi">
+<div><b>4,161</b>مکان دارای نام</div>
+<div><b>18,044</b>ساختمان</div>
+<div><b>3,373</b>ساختمان با ۲ خدمت دور یا بیشتر</div>
+<div><b>276</b>ساختمان دور از هر ۴ خدمت</div>
+<div><b>29,799</b>گره شبکه معابر</div>
+</div>
+<h2>۱. روش کار</h2>
+<p>این بار فاصله از روی خیابان‌ها حساب شد، نه خط مستقیم. از هندسه معابر و پیاده‌روهای
+OpenStreetMap یک شبکه ساخته شد. هر مکان و هر ساختمان به نزدیک‌ترین گره شبکه وصل شد
+(فاصله درِ خانه تا معبر هم به مسیر اضافه می‌شود). برای هر خدمت یک جست‌وجوی کوتاه‌ترین
+مسیر از همه آن خدمت‌ها به همه گره‌ها اجرا شد.</p>
+<p>حد دسترسی همان قبلی است: داروخانه 800 متر، مدرسه 1000 متر، پارک 1000 متر،
+ایستگاه 500 متر. یک‌طرفه بودن خیابان‌ها نادیده گرفته شد، چون برای پیاده تفاوت کم است.</p>
+<h2>۲. خط مستقیم در برابر شبکه معابر</h2>
+<table><tr><th>خدمت</th><th>میانه خط مستقیم (متر)</th><th>میانه شبکه (متر)</th>
+<th>نسبت شبکه به خط مستقیم</th><th>حد دسترسی</th><th>مکان دورتر از حد (خط مستقیم)</th>
+<th>مکان دورتر از حد (شبکه)</th></tr>
+<tr><td>داروخانه</td><td>162</td><td>226</td><td>1.4×</td><td>800</td><td>200</td><td>487</td></tr><tr><td>مدرسه</td><td>267</td><td>394</td><td>1.5×</td><td>1000</td><td>41</td><td>340</td></tr><tr><td>پارک</td><td>192</td><td>295</td><td>1.5×</td><td>1000</td><td>0</td><td>53</td></tr><tr><td>ایستگاه حمل‌ونقل</td><td>170</td><td>236</td><td>1.4×</td><td>500</td><td>517</td><td>1080</td></tr>
+</table>
+<h2>۳. ساختمان‌ها</h2>
+<table><tr><th>تعداد خدمت دور از دسترس</th><th>ساختمان (شبکه معابر)</th>
+<th>ساختمان (خط مستقیم)</th></tr>
+<tr><td>0 خدمت دور</td><td>7400</td><td>13098</td></tr><tr><td>1 خدمت دور</td><td>7271</td><td>4469</td></tr><tr><td>2 خدمت دور</td><td>1914</td><td>350</td></tr><tr><td>3 خدمت دور</td><td>1183</td><td>126</td></tr><tr><td>4 خدمت دور</td><td>276</td><td>1</td></tr>
+</table>
+<h2>۴. محله‌ها با شبکه معابر</h2>
+<p>میانه فاصله هر مکان داخل محله تا نزدیک‌ترین خدمت، این بار از روی معابر.
+دو ستون آخر درصد ساختمان‌های کم‌به‌دسترسی را با دو روش نشان می‌دهد.</p>
+<table><tr><th>#</th><th>محله</th><th>جمعیت</th><th>میانه داروخانه</th>
+<th>مدرسه</th><th>پارک</th><th>ایستگاه</th><th>درصد کم‌دسترسی (خط مستقیم)</th>
+<th>درصد کم‌دسترسی (شبکه)</th></tr>
+<tr><td>1</td><td>زرگنده</td><td>—</td><td>1323</td><td>1050</td><td>650</td><td>1026</td><td>0.0</td><td>100.0</td></tr><tr><td>2</td><td>ازگل</td><td>25362</td><td>1406</td><td>847</td><td>485</td><td>337</td><td>8.5</td><td>68.4</td></tr><tr><td>3</td><td>درکه</td><td>6719</td><td>1670</td><td>856</td><td>212</td><td>327</td><td>15.1</td><td>63.9</td></tr><tr><td>4</td><td>گلاب دره</td><td>14224</td><td>747</td><td>789</td><td>392</td><td>1761</td><td>10.7</td><td>54.8</td></tr><tr><td>5</td><td>داراباد</td><td>15236</td><td>452</td><td>1291</td><td>182</td><td>186</td><td>7.2</td><td>44.0</td></tr><tr><td>6</td><td>نیاوران</td><td>9791</td><td>246</td><td>392</td><td>274</td><td>243</td><td>13.5</td><td>39.0</td></tr><tr><td>7</td><td>سوهانک</td><td>22829</td><td>489</td><td>741</td><td>250</td><td>241</td><td>6.4</td><td>36.0</td></tr><tr><td>8</td><td>جماران</td><td>8373</td><td>258</td><td>429</td><td>316</td><td>172</td><td>6.2</td><td>28.6</td></tr><tr><td>9</td><td>صاحبقرانیه</td><td>—</td><td>60</td><td>639</td><td>194</td><td>77</td><td>0.0</td><td>21.5</td></tr><tr><td>10</td><td>شهرک محلاتی</td><td>32186</td><td>1611</td><td>429</td><td>263</td><td>220</td><td>1.6</td><td>20.8</td></tr><tr><td>11</td><td>کاشانک</td><td>30216</td><td>255</td><td>484</td><td>200</td><td>174</td><td>0.8</td><td>19.1</td></tr><tr><td>12</td><td>شهرک نفت (البرز)</td><td>24137</td><td>755</td><td>445</td><td>309</td><td>144</td><td>3.0</td><td>18.3</td></tr><tr><td>13</td><td>اوین</td><td>8226</td><td>422</td><td>651</td><td>255</td><td>203</td><td>0.0</td><td>14.2</td></tr><tr><td>14</td><td>شهرک قائم</td><td>—</td><td>783</td><td>340</td><td>161</td><td>129</td><td>0.0</td><td>13.8</td></tr><tr><td>15</td><td>دربند</td><td>11282</td><td>524</td><td>448</td><td>458</td><td>1381</td><td>0.0</td><td>13.3</td></tr><tr><td>16</td><td>اقدسیه</td><td>—</td><td>278</td><td>415</td><td>135</td><td>306</td><td>0.0</td><td>12.5</td></tr><tr><td>17</td><td>الهیه</td><td>—</td><td>186</td><td>423</td><td>421</td><td>418</td><td>0.0</td><td>8.9</td></tr><tr><td>18</td><td>محمودیه</td><td>8763</td><td>106</td><td>679</td><td>237</td><td>138</td><td>0.0</td><td>7.7</td></tr><tr><td>19</td><td>قیطریه</td><td>24680</td><td>260</td><td>238</td><td>334</td><td>388</td><td>0.0</td><td>6.7</td></tr><tr><td>20</td><td>حصار بوعلی</td><td>13368</td><td>148</td><td>323</td><td>287</td><td>160</td><td>0.0</td><td>5.4</td></tr><tr><td>21</td><td>شهرک گلها</td><td>3048</td><td>438</td><td>516</td><td>170</td><td>161</td><td>0.0</td><td>4.9</td></tr><tr><td>22</td><td>زعفرانیه</td><td>30377</td><td>129</td><td>364</td><td>269</td><td>637</td><td>0.0</td><td>2.6</td></tr><tr><td>23</td><td>ولنجک</td><td>26587</td><td>282</td><td>425</td><td>273</td><td>404</td><td>0.1</td><td>1.9</td></tr><tr><td>24</td><td>امام زاده قاسم</td><td>23845</td><td>189</td><td>304</td><td>379</td><td>364</td><td>0.0</td><td>1.1</td></tr><tr><td>25</td><td>دیباجی - فرمانیه</td><td>22574</td><td>165</td><td>501</td><td>189</td><td>207</td><td>0.0</td><td>0.6</td></tr><tr><td>26</td><td>دزاشیب</td><td>15178</td><td>217</td><td>332</td><td>328</td><td>200</td><td>0.0</td><td>0.5</td></tr><tr><td>27</td><td>چیذر</td><td>18995</td><td>128</td><td>355</td><td>255</td><td>539</td><td>0.0</td><td>0.1</td></tr><tr><td>28</td><td>حکمت</td><td>40434</td><td>192</td><td>294</td><td>330</td><td>190</td><td>0.0</td><td>—</td></tr><tr><td>29</td><td>باغ فردوس</td><td>17579</td><td>140</td><td>111</td><td>246</td><td>113</td><td>0.0</td><td>—</td></tr><tr><td>30</td><td>تجریش</td><td>14564</td><td>128</td><td>304</td><td>370</td><td>185</td><td>0.0</td><td>—</td></tr>
+</table>
+<h2>۵. محدودیت‌ها</h2>
+<div class="note">
+<p>شبکه از معابر ثبت‌شده در OpenStreetMap ساخته شده است. کوچه‌های ثبت‌نشده در آن نیستند.</p>
+<p>اگر ساختمانی بیش از ۸۰۰ متر تا معبر فاصله داشته باشد، به شبکه وصل نمی‌شود و فاصله‌اش
+خالی می‌ماند.</p>
+<p>این مسیر پیاده است. برای ایستگاه حمل‌ونقل، مسیر سواره ممکن است کوتاه‌تر باشد.</p>
+</div>
+<h2>۶. فایل‌های خروجی</h2>
+<table>
+<tr><th>فایل</th><th>محتوا</th></tr>
+<tr><td>region1_network_points.csv</td><td>فاصله ۴ خدمت با شبکه و با خط مستقیم، برای هر مکان دارای نام</td></tr>
+<tr><td>region1_network_buildings.csv</td><td>همان دو روش برای هر ساختمان</td></tr>
+<tr><td>region1_network_neighbourhoods.csv</td><td>میانه شبکه و درصد کم‌دسترسی هر محله</td></tr>
+<tr><td>region1_network_stats.json</td><td>خلاصه آمار</td></tr>
+</table>
+
+
+
+<h2>۱۰. کیفیت پیاده‌روی، شیب و موانع</h2>
+<p>این بخش فاصله شبکه‌ای را با شیب زمین و کیفیت مسیر تصحیح می‌کند. ارتفاع از مدل
+Terrarium (بر پایه SRTM) خوانده شد. برای هر یال معبر شیب حساب شد و با تابع سرعت
+پیاده‌روی Tobler به فاصله معادل تبدیل شد. پله‌ها، سطح خاکی، نبود پیاده‌رو،
+موانع و گذرگاه‌ها جریمه گرفتند. عدد «فاصله معادل» از فاصله شبکه‌ای
+خالص بیشتر است و مسیر سخت‌تر را نشان می‌دهد.</p>
+<div class="kpi">
+<div><b>31,606</b>معبر بررسی‌شده</div>
+<div><b>4.7٪</b>میانه شیب</div>
+<div><b>25.5٪</b>سهم معبر شیب‌دار (۸٪ و بیشتر)</div>
+<div><b>202</b>گره مانع</div>
+<div><b>74</b>گره گذرگاه</div>
+<div><b>92.9</b>کیفیت میانه (۰ تا ۱۰۰)</div>
+</div>
+<table><tr><th>خدمت</th><th>میانه فاصله معادل (متر)</th><th>میانه شبکه خالص (متر)</th>
+<th>نسبت</th><th>حد دسترسی</th><th>مکان دورتر از حد</th></tr><tr><td>داروخانه</td><td>240</td><td>226</td><td>1.06</td><td>800</td><td>553</td></tr><tr><td>مدرسه</td><td>419</td><td>394</td><td>1.06</td><td>1000</td><td>404</td></tr><tr><td>پارک</td><td>316</td><td>295</td><td>1.07</td><td>1000</td><td>65</td></tr><tr><td>ایستگاه حمل‌ونقل</td><td>247</td><td>236</td><td>1.05</td><td>500</td><td>1197</td></tr></table>
+<p>جدول: ۱۲ محله با پایین‌ترین کیفیت پیاده‌روی.</p>
+<table><tr><th>#</th><th>محله</th><th>کیفیت</th><th>میانه شیب (٪)</th>
+<th>سهم شیب‌دار (٪)</th><th>سهم پله (٪)</th><th>گره مانع</th></tr><tr><td>1</td><td>گلاب دره</td><td>83.9</td><td>10.3</td><td>56.3</td><td>0.0</td><td>3</td></tr><tr><td>2</td><td>جماران</td><td>88.8</td><td>7.4</td><td>46.3</td><td>0.0</td><td>4</td></tr><tr><td>3</td><td>درکه</td><td>88.8</td><td>8.3</td><td>48.2</td><td>0.0</td><td>5</td></tr><tr><td>4</td><td>اوین</td><td>88.9</td><td>7.7</td><td>42.4</td><td>0.0</td><td>29</td></tr><tr><td>5</td><td>دربند</td><td>89.4</td><td>8.8</td><td>50.4</td><td>0.46</td><td>7</td></tr><tr><td>6</td><td>قیطریه</td><td>89.7</td><td>5.9</td><td>37.9</td><td>0.15</td><td>4</td></tr><tr><td>7</td><td>نیاوران</td><td>89.7</td><td>6.3</td><td>48.0</td><td>0.0</td><td>6</td></tr><tr><td>8</td><td>داراباد</td><td>90.1</td><td>7.2</td><td>41.1</td><td>0.0</td><td>4</td></tr><tr><td>9</td><td>کاشانک</td><td>90.2</td><td>6.9</td><td>37.8</td><td>0.0</td><td>4</td></tr><tr><td>10</td><td>ولنجک</td><td>90.9</td><td>7.9</td><td>38.5</td><td>0.0</td><td>5</td></tr><tr><td>11</td><td>امام زاده قاسم</td><td>91.0</td><td>6.1</td><td>32.1</td><td>0.0</td><td>1</td></tr><tr><td>12</td><td>حصار بوعلی</td><td>91.1</td><td>5.7</td><td>29.7</td><td>0.0</td><td>0</td></tr></table>
+<p>مسیرهای واقعی پیاده در فایل <code>region1_walk_routes.geojson</code> هستند.
+این خطوط از مرکز هر محله و از ۴۰ ساختمان با بزرگ‌ترین شکاف تا نزدیک‌ترین خدمت
+رسم شده‌اند.</p>
+
+<h2>۱۱. وزن آسیب‌پذیری و عدالت</h2>
+<p>برای هر محله یک شاخص آسیب‌پذیری ۰ تا ۱۰۰ ساخته شد. سن از داده ۱ کیلومتری
+WorldPop ۲۰۲۰ آمد: سهم زیر ۱۵ سال و ۶۵ سال به بالا. معلولیت و درآمد در این
+پروژه داده محله‌ای ندارند. بنابراین معلولیت با سهم ۶۵ سال به بالا و درآمد با
+مساحت ساختمان به ازای هر نفر پیش‌فرض گرفته شد. این دو عدد جانشین هستند، نه
+آمار واقعی. اگر فایل <code>data/vulnerability_overrides.csv</code> با ستون‌های
+<code>name,disability_share,income_need</code> بسازید، همان مقادیر جای پیش‌فرض
+می‌نشیند.</p>
+<p>اولویت تعدیل‌شده = اولویت دسترسی × (۰٫۷ + ۰٫۶ × آسیب‌پذیری). عدالت تعدیل‌شده
+= ۱۰۰ منهای اولویت تعدیل‌شده. عدد بیشتر در عدالت یعنی دسترسی بهتر. این جدول
+۱۲ محله اول را نشان می‌دهد.</p>
+<table><tr><th>رتبه</th><th>محله</th><th>جمعیت</th><th>زیر ۱۵ (٪)</th>
+<th>۶۵+ (٪)</th><th>آسیب‌پذیری</th><th>اولویت تعدیل‌شده</th>
+<th>عدالت تعدیل‌شده</th><th>کیفیت پیاده</th></tr><tr><td>1</td><td>زرگنده</td><td>6,003</td><td>0.5</td><td>0.2</td><td>30.4</td><td>88.2</td><td>11.8</td><td>94.6</td></tr><tr><td>2</td><td>ازگل</td><td>25,362</td><td>6.2</td><td>3.1</td><td>82.1</td><td>84.8</td><td>15.2</td><td>100.0</td></tr><tr><td>3</td><td>گلاب دره</td><td>14,224</td><td>0.2</td><td>0.1</td><td>23.7</td><td>71.1</td><td>28.9</td><td>83.9</td></tr><tr><td>4</td><td>درکه</td><td>6,719</td><td>1.5</td><td>0.8</td><td>32.7</td><td>63.0</td><td>37.0</td><td>88.8</td></tr><tr><td>5</td><td>داراباد</td><td>15,236</td><td>0.6</td><td>0.4</td><td>23.0</td><td>48.8</td><td>51.2</td><td>90.1</td></tr><tr><td>6</td><td>دربند</td><td>11,282</td><td>0.6</td><td>0.5</td><td>21.5</td><td>48.7</td><td>51.3</td><td>89.4</td></tr><tr><td>7</td><td>شهرک محلاتی</td><td>32,186</td><td>0.3</td><td>0.2</td><td>20.6</td><td>46.9</td><td>53.1</td><td>100.0</td></tr><tr><td>8</td><td>الهیه</td><td>60,613</td><td>1.9</td><td>0.9</td><td>42.6</td><td>43.9</td><td>56.1</td><td>92.0</td></tr><tr><td>9</td><td>سوهانک</td><td>22,829</td><td>0.4</td><td>0.3</td><td>20.5</td><td>43.7</td><td>56.3</td><td>100.0</td></tr><tr><td>10</td><td>نیاوران</td><td>9,791</td><td>0.7</td><td>0.5</td><td>17.4</td><td>38.6</td><td>61.4</td><td>89.7</td></tr><tr><td>11</td><td>شهرک نفت (البرز)</td><td>24,137</td><td>0.5</td><td>0.4</td><td>25.4</td><td>38.4</td><td>61.6</td><td>100.0</td></tr><tr><td>12</td><td>قیطریه</td><td>24,680</td><td>3.0</td><td>1.4</td><td>48.8</td><td>37.1</td><td>62.9</td><td>89.7</td></tr></table>
+</body></html>

@@ -1,12 +1,14 @@
 """Build neighborhood (admin_level 11) and zone (admin_level 10) polygons."""
 import json
+import os
 import pickle
 import osmium
 from shapely import wkt
 from shapely.geometry import LineString, mapping
 from shapely.ops import polygonize, unary_union
 
-district = wkt.loads(open("data/boundary_22.wkt").read())
+REGION = os.environ.get("REGION", "22")
+district = wkt.loads(open("data/boundary_%s.wkt" % REGION).read())
 coords = pickle.load(open("data/node_coords_big.pkl", "rb"))
 
 rels = {}
@@ -86,6 +88,6 @@ meta.sort(key=lambda m: (m["level"], -m["share_km2"]))
 for m in meta:
     print(m["level"], "|", m["name"], "|", m["share_km2"], "km2")
 json.dump({"type": "FeatureCollection", "features": feats},
-          open("data/areas_22.geojson", "w"), ensure_ascii=False)
-json.dump(meta, open("data/areas_22_meta.json", "w"), ensure_ascii=False, indent=1)
+          open("data/areas_%s.geojson" % REGION, "w"), ensure_ascii=False)
+json.dump(meta, open("data/areas_%s_meta.json" % REGION, "w"), ensure_ascii=False, indent=1)
 print("areas:", len(feats))

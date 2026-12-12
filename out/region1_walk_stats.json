@@ -1,0 +1,15 @@
+{
+ "edges": 31606,
+ "network_km": 1070.98,
+ "median_grade_pct": 4.7,
+ "p90_grade_pct": 16.2,
+ "steep_share": 25.5,
+ "steps_share": 0.04,
+ "median_quality": 92.9,
+ "barrier_nodes": 202,
+ "crossing_nodes": 74,
+ "walk_buildings": 18044,
+ "walk_routes": 160,
+ "vulnerability_neighbourhoods": 30,
+ "vulnerability_median": 23.0
+}

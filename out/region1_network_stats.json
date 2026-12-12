@@ -1,0 +1,62 @@
+{
+ "pharmacy": {
+  "median_st": 162,
+  "median_net": 226,
+  "mean_st": 245,
+  "mean_net": 390,
+  "over_st": 200,
+  "over_net": 487,
+  "threshold": 800,
+  "ratio": 1.4
+ },
+ "school": {
+  "median_st": 267,
+  "median_net": 394,
+  "mean_st": 301,
+  "mean_net": 486,
+  "over_st": 41,
+  "over_net": 340,
+  "threshold": 1000,
+  "ratio": 1.48
+ },
+ "park": {
+  "median_st": 192,
+  "median_net": 295,
+  "mean_st": 209,
+  "mean_net": 332,
+  "over_st": 0,
+  "over_net": 53,
+  "threshold": 1000,
+  "ratio": 1.54
+ },
+ "transport": {
+  "median_st": 170,
+  "median_net": 236,
+  "mean_st": 255,
+  "mean_net": 366,
+  "over_st": 517,
+  "over_net": 1080,
+  "threshold": 500,
+  "ratio": 1.39
+ },
+ "buildings": {
+  "total": 18044,
+  "net_by_count": {
+   "1": 7271,
+   "0": 7400,
+   "3": 1183,
+   "2": 1914,
+   "4": 276
+  },
+  "net_no_access": 276,
+  "net_limited": 3373,
+  "st_limited": 477,
+  "net_out_total": 10644,
+  "st_out_total": 4946
+ },
+ "pois": {
+  "total": 4161,
+  "net_no_access": 9,
+  "st_no_access": 0
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "pharmacy": {
+  "median": 162,
+  "mean": 245,
+  "out": 200
+ },
+ "school": {
+  "median": 267,
+  "mean": 301,
+  "out": 41
+ },
+ "park": {
+  "median": 192,
+  "mean": 209,
+  "out": 0
+ },
+ "transport": {
+  "median": 170,
+  "mean": 255,
+  "out": 517
+ },
+ "pop": 468573,
+ "pop_total": 486069,
+ "no_pop": 5,
+ "no_access_pois": 0,
+ "no_access_buildings": 1,
+ "thresholds": {
+  "pharmacy": 800,
+  "school": 1000,
+  "park": 1000,
+  "transport": 500
+ },
+ "neighbourhoods": 30
+}

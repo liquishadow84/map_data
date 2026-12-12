@@ -1,13 +1,18 @@
-"""Build final datasets for Tehran District 22 from OSM extract."""
+"""Build final datasets for one Tehran district from the OSM extract."""
 import json
 import math
+import os
 import csv
 import html
 from collections import Counter, defaultdict
 from shapely import wkt
 from shapely.geometry import Point, mapping
 
-poly = wkt.loads(open("data/boundary_22.wkt").read())
+REGION = os.environ.get("REGION", "22")
+REGION_FA = {"22": "۲۲", "1": "۱"}[REGION]
+REL_ID = {"22": 6729506, "1": 6728830}[REGION]
+
+poly = wkt.loads(open("data/boundary_%s.wkt" % REGION).read())
 MINX, MINY, MAXX, MAXY = poly.bounds
 
 # ---------------------------------------------------------------- categories
@@ -181,7 +186,7 @@ def load(path):
             continue
         if not poly.contains(Point(lon, lat)) and not poly.touches(Point(lon, lat)):
             continue
-        if t.get("__osm") == "relation/6729506":
+        if t.get("__osm") == "relation/%d" % REL_ID:
             continue
         recs.append(t)
     return recs
@@ -239,6 +244,20 @@ for r in rows:
 rows = sorted(dedup.values(), key=lambda r: (r["group"], r["category"], r["name"]))
 print("records after dedupe:", len(rows))
 
+# ---- split layers: named POIs / raw buildings / raw road features
+BUILDING_GROUP = "ساختمان و عارضه"
+ROAD_GROUP = "معابر و علائم ترافیکی"
+
+ALLROWS = rows
+buildings = sorted((r for r in ALLROWS if r["group"] == BUILDING_GROUP),
+                   key=lambda r: (r["name"], r["osm_id"]))
+road_feats = sorted((r for r in ALLROWS if r["group"] == ROAD_GROUP),
+                    key=lambda r: (r["name"], r["osm_id"]))
+rows = sorted((r for r in ALLROWS if r["name"]
+               and r["group"] not in (BUILDING_GROUP, ROAD_GROUP)),
+              key=lambda r: (r["group"], r["category"], r["name"]))
+print("named POIs:", len(rows), "buildings:", len(buildings), "road features:", len(road_feats))
+
 # streets
 streets = []
 for line in open("data/raw_roads.jsonl"):
@@ -282,13 +301,13 @@ TOP = ["name", "name_en", "group", "category", "category_raw", "lat", "lon", "ha
        "wikipedia", "wikidata", "internet_access", "outdoor_seating", "takeaway",
        "delivery", "area_m2", "osm_id", "other_tags"]
 
-with open("out/region22_pois.csv", "w", newline="", encoding="utf-8-sig") as f:
+with open("out/region%s_pois.csv" % REGION, "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=TOP, extrasaction="ignore")
     w.writeheader()
     for r in rows:
         w.writerow(r)
 
-with open("out/region22_streets.csv", "w", newline="", encoding="utf-8-sig") as f:
+with open("out/region%s_streets.csv" % REGION, "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=["name", "name_en", "type", "highway", "length_m",
                                       "lanes", "surface", "oneway", "maxspeed", "bridge",
                                       "tunnel", "lat", "lon", "osm_id"],
@@ -296,6 +315,23 @@ with open("out/region22_streets.csv", "w", newline="", encoding="utf-8-sig") as 
     w.writeheader()
     for s in streets:
         w.writerow(s)
+
+# raw building layer (named and unnamed)
+BCOLS = ["name", "name_en", "category", "category_raw", "addr:street", "addr:housenumber",
+         "addr:postcode", "area_m2", "lat", "lon", "osm_id", "other_tags"]
+with open("out/region%s_buildings.csv" % REGION, "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.DictWriter(f, fieldnames=BCOLS, extrasaction="ignore")
+    w.writeheader()
+    for r in buildings:
+        w.writerow(r)
+
+# raw road-feature layer (barriers, crossings, road nodes)
+RCOLS = ["name", "name_en", "category", "category_raw", "lat", "lon", "osm_id", "other_tags"]
+with open("out/region%s_road_features.csv" % REGION, "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.DictWriter(f, fieldnames=RCOLS, extrasaction="ignore")
+    w.writeheader()
+    for r in road_feats:
+        w.writerow(r)
 
 # GeoJSON
 feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [r["lon"], r["lat"]]},
@@ -305,13 +341,45 @@ feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [r["lo
          for r in rows]
 feats.append({"type": "Feature",
               "geometry": {"type": "Polygon", "coordinates": [list(map(list, poly.exterior.coords))]},
-              "properties": {"name": "منطقه ۲۲ تهران", "kind": "boundary"}})
+              "properties": {"name": "منطقه %s تهران" % REGION_FA, "kind": "boundary"}})
 json.dump({"type": "FeatureCollection", "features": feats},
-          open("out/region22_pois.geojson", "w"), ensure_ascii=False)
+          open("out/region%s_pois.geojson" % REGION, "w"), ensure_ascii=False)
+
+bfeats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [r["lon"], r["lat"]]},
+           "properties": {k: r.get(k, "") for k in ("name", "category_raw", "area_m2",
+                                                    "addr:street", "addr:housenumber", "osm_id")}}
+          for r in buildings]
+json.dump({"type": "FeatureCollection", "features": bfeats},
+          open("out/region%s_buildings.geojson" % REGION, "w"), ensure_ascii=False)
+
+def spherical_area_m2(p):
+    R = 6371008.8
+
+    def ring_area(cs):
+        total = 0.0
+        for i in range(len(cs)):
+            lon1, lat1 = cs[i]
+            lon2, lat2 = cs[(i + 1) % len(cs)]
+            total += math.radians(lon2 - lon1) * (2 + math.sin(math.radians(lat1))
+                                                  + math.sin(math.radians(lat2)))
+        return abs(total * R * R / 2.0)
+
+    area = ring_area(list(p.exterior.coords))
+    for hole in p.interiors:
+        area -= ring_area(list(hole.coords))
+    return abs(area)
+
 
 stats = {
+    "region": REGION,
+    "area_km2": round(spherical_area_m2(poly) / 1e6, 1),
+    "center": [round(poly.centroid.y, 5), round(poly.centroid.x, 5)],
     "total": len(rows),
     "named": sum(1 for r in rows if r["name"]),
+    "buildings": len(buildings),
+    "buildings_named": sum(1 for r in buildings if r["name"]),
+    "road_features": len(road_feats),
+    "all_features": len(ALLROWS),
     "groups": dict(gcount.most_common()),
     "cats": [{"group": g, "cat": c, "n": n} for (g, c), n in ccount.most_common()],
     "streets": len(streets),
