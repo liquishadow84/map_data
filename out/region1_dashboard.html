@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داشبورد تصمیم — منطقه ۱ تهران</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8;color:#222}
+#head{padding:10px 16px;background:#1f4e78;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#head b{font-size:17px}
+#head a{color:#fff;text-decoration:none;font-size:12px;border:1px solid rgba(255,255,255,.5);padding:4px 8px;border-radius:4px}
+#wrap{display:flex;height:calc(100vh - 58px)}
+#side{width:330px;min-width:300px;background:#fff;border-left:1px solid #ddd;padding:12px;overflow:auto}
+#map{flex:1}
+.card{background:#eef3f9;border-right:4px solid #1f4e78;padding:8px 10px;border-radius:4px;margin:6px 0;font-size:12px;line-height:1.7}
+.card b{display:block;font-size:18px;color:#1f4e78}
+label{display:block;font-size:12px;margin:7px 0 2px;font-weight:bold}
+select{width:100%;padding:6px;font-family:Tahoma;font-size:12px;border:1px solid #bbb;border-radius:4px}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;margin:5px 0;font-weight:normal}
+.chk input{margin:0}
+#legend{font-size:11px;line-height:1.8;margin-top:8px;color:#444}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:4px;vertical-align:middle}
+.pop{font-size:12px;line-height:1.8;direction:rtl;font-family:Tahoma}
+.small{font-size:11px;color:#666}
+@media(max-width:800px){#wrap{display:flex;flex-direction:column;height:auto}#map{order:-1;height:55vh;flex:0 0 55vh;min-height:360px}#side{width:100%;border-left:0}#cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}.card{margin:0}}
+</style></head><body>
+<div id="head"><b>داشبورد تصمیم — منطقه ۱ تهران</b> <span style="font-size:11px;opacity:.9;margin-right:10px">نقشه پایه: Esri</span>
+<div><a href="region1_decision_report.html">گزارش تحلیل</a> <a href="region1_atlas.html">اطلس محله‌ها</a> <a href="region1_map.html">نقشه اصلی</a></div></div>
+<div id="wrap">
+<div id="side">
+<label for="nb">محله</label>
+<select id="nb"><option value="">همه محله‌ها</option></select>
+<label for="fac">نوع facility پیشنهادی</label>
+<select id="fac"><option value="">همه</option><option value="park">پارک</option><option value="school">مدرسه</option><option value="health">مرکز درمانی</option></select>
+<label class="chk"><input type="checkbox" id="l-prio" checked> اولویت محله‌ها</label>
+<label class="chk"><input type="checkbox" id="l-site" checked> مکان‌های پیشنهادی</label>
+<label class="chk"><input type="checkbox" id="l-pocket" checked> بخش‌های جدا و جیب‌ها</label>
+<label class="chk"><input type="checkbox" id="l-metro" checked> مترو</label>
+<label class="chk"><input type="checkbox" id="l-bus" checked> اتوبوس</label>
+<div id="cards"></div>
+<div id="legend">
+<b>راهنما</b><br>
+<span class="dot" style="background:#7f0000"></span>اولویت بسیار بالا
+<span class="dot" style="background:#d73027"></span>بالا
+<span class="dot" style="background:#fc8d59"></span>متوسط
+<span class="dot" style="background:#fee08b"></span>کم
+<span class="dot" style="background:#91cf60"></span>خیلی کم<br>
+<span class="dot" style="background:#2e7d32"></span>پارک پیشنهادی
+<span class="dot" style="background:#1565c0"></span>مدرسه پیشنهادی
+<span class="dot" style="background:#6a1b9a"></span>مرکز درمانی پیشنهادی<br>
+<span class="dot" style="background:#c62828"></span>جیب/بخش جدا
+<span class="dot" style="background:#00838f"></span>مترو
+<span class="dot" style="background:#ef6c00"></span>اتوبوس
+</div>
+</div>
+<div id="map"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map=L.map('map').setView([35.8027,51.46225],13);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, &copy; OpenStreetMap contributors, and the GIS User Community'}).addTo(map);
+var layers={prio:null,site:null,pocket:null,metro:null,bus:null};
+var prioData=null, nbFeatures={};
+var sel=document.getElementById('nb'), fac=document.getElementById('fac');
+var cards=document.getElementById('cards');
+function col(v){return v>=80?'#7f0000':v>=60?'#d73027':v>=40?'#fc8d59':v>=20?'#fee08b':'#91cf60';}
+function card(t,v){return '<div class="card"><b>'+v+'</b>'+t+'</div>';}
+function setCards(p){
+  if(!p){cards.innerHTML=card('محله','همه')+card('جمعیت',(prioData?prioData.total:0).toLocaleString());return;}
+  cards.innerHTML=card('محله',p.name)+card('رتبه اولویت',p.priority_rank)+
+    card('امتیاز اولویت',p.priority_score)+card('جمعیت',Number(p.pop||0).toLocaleString())+
+    card('شکاف ۸۰۰ متر',(p.gap800_pct||'—')+'%')+card('سرانه ۴ خدمت',p.per10k||'—')+
+    card('آسیب‌پذیری',p.vuln_index||'—')+card('کیفیت پیاده',p.walk_quality||'—')+
+    card('بازه رتبه',(p.rank_min||'—')+' تا '+(p.rank_max||'—'));
+}
+fetch('region1_priority.geojson').then(r=>r.json()).then(g=>{
+  prioData=g;
+  prioData.total=487508;
+  layers.prio=L.geoJSON(g,{
+    style:f=>({color:'#555',weight:1,fillColor:col(Number(f.properties.priority_score||0)),fillOpacity:.45}),
+    onEachFeature:(f,l)=>{
+      var p=f.properties; nbFeatures[p.name]=f;
+      l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>رتبه: '+p.priority_rank+
+        '<br>امتیاز: '+p.priority_score+'<br>جمعیت: '+Number(p.pop||0).toLocaleString()+
+        '<br>شکاف ۸۰۰ متر: '+(p.gap800_pct||'—')+'%<br>سرانه: '+(p.per10k||'—')+
+        '<br>فاصله میانه: '+(p.med_avg_m||'—')+' م<br>آسیب‌پذیری: '+(p.vuln_index||'—')+
+        '<br>کیفیت پیاده: '+(p.walk_quality||'—')+'<br>بازه رتبه: '+(p.rank_min||'—')+' تا '+(p.rank_max||'—')+'</div>');
+      l.on('click',()=>{sel.value=p.name; apply();});
+    }
+  }).addTo(map);
+  var names=g.features.map(f=>f.properties.name).sort();
+  names.forEach(n=>{var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+  setCards(null);
+});
+function siteColor(f){return f==='park'?'#2e7d32':f==='school'?'#1565c0':'#6a1b9a';}
+fetch('region1_siting.geojson').then(r=>r.json()).then(g=>{
+  layers.site=L.geoJSON(g,{
+    pointToLayer:(f,latlng)=>L.circleMarker(latlng,{radius:7,color:'#fff',weight:1,fillColor:siteColor(f.properties.facility),fillOpacity:.9}),
+    onEachFeature:(f,l)=>{var p=f.properties;
+      l.bindPopup('<div class="pop"><b>'+p.facility_fa+' پیشنهادی</b><br>محله: '+p.neighbourhood+
+        '<br>جمعیت تازه: '+Number(p.gain_pop||0).toLocaleString()+'<br>ساختمان تازه: '+p.gain_buildings+
+        '<br>سهم از بدون پوشش: '+p.pct_uncovered+'%<br>حد پوشش: '+p.threshold_m+' م'+
+        '<br>فاصله تا خدمت موجود: '+p.nearest_existing_m+' م</div>');}
+  }).addTo(map);
+});
+function pocketColor(k){return k==='split'?'#8e0000':'#c62828';}
+fetch('region1_pockets.geojson').then(r=>r.json()).then(g=>{
+  layers.pocket=L.geoJSON(g,{
+    pointToLayer:(f,latlng)=>L.circleMarker(latlng,{radius:Math.max(5,Math.min(18,Math.sqrt(Number(f.properties.buildings||1)))),color:'#fff',weight:1,fillColor:pocketColor(f.properties.kind),fillOpacity:.8}),
+    onEachFeature:(f,l)=>{var p=f.properties;
+      l.bindPopup('<div class="pop"><b>'+(p.kind==='split'?'بخش جدا‌شده':'جیب منزوی')+'</b><br>ساختمان: '+p.buildings+
+        '<br>محله: '+p.neighbourhoods+'<br>میانه فاصله تا خدمت: '+(p.nearest_service_m||'—')+' م'+
+        '<br>جمعیت برآوردی: '+Number(p.pop_est||0).toLocaleString()+'</div>');}
+  }).addTo(map);
+});
+fetch('region1_transit.geojson').then(r=>r.json()).then(g=>{
+  var metro=g.features.filter(f=>f.properties.kind==='metro');
+  var bus=g.features.filter(f=>f.properties.kind==='bus');
+  layers.metro=L.geoJSON({type:'FeatureCollection',features:metro},{
+    pointToLayer:(f,latlng)=>L.circleMarker(latlng,{radius:6,color:'#fff',weight:1,fillColor:'#00838f',fillOpacity:.95}),
+    onEachFeature:(f,l)=>l.bindPopup('<div class="pop"><b>مترو</b><br>'+(f.properties.name||'بدون نام')+'</div>')
+  }).addTo(map);
+  layers.bus=L.geoJSON({type:'FeatureCollection',features:bus},{
+    pointToLayer:(f,latlng)=>L.circleMarker(latlng,{radius:3,color:'#fff',weight:0.5,fillColor:'#ef6c00',fillOpacity:.8}),
+    onEachFeature:(f,l)=>l.bindPopup('<div class="pop"><b>اتوبوس</b><br>'+(f.properties.name||'بدون نام')+'</div>')
+  }).addTo(map);
+});
+fetch('region1_boundary.geojson').then(r=>r.json()).then(g=>{
+  var bd=L.geoJSON(g,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
+  map.fitBounds(bd.getBounds());
+  setTimeout(function(){map.invalidateSize(); map.fitBounds(bd.getBounds());},350);
+});
+function apply(){
+  var n=sel.value, f=fac.value;
+  if(layers.prio) layers.prio.eachLayer(l=>{
+    var p=l.feature.properties;
+    if(!n || p.name===n){l.setStyle({opacity:1,fillOpacity:.45});} else {l.setStyle({opacity:.15,fillOpacity:.06});}
+  });
+  if(layers.site) layers.site.eachLayer(l=>{
+    var p=l.feature.properties;
+    var ok=(!n || p.neighbourhood===n) && (!f || p.facility===f);
+    l.setStyle({opacity:ok?1:.1,fillOpacity:ok?.9:.05});
+  });
+  if(layers.pocket) layers.pocket.eachLayer(l=>{
+    var p=l.feature.properties; var ok=!n || (p.neighbourhoods||'').indexOf(n)>=0;
+    l.setStyle({opacity:ok?1:.1,fillOpacity:ok?.8:.05});
+  });
+  if(n && nbFeatures[n]){
+    map.fitBounds(L.geoJSON(nbFeatures[n]).getBounds(),{padding:[20,20]});
+    setCards(nbFeatures[n].properties);
+  } else {
+    map.setView([35.8027,51.46225],13); setCards(null);
+  }
+}
+sel.onchange=apply; fac.onchange=apply;
+document.getElementById('l-prio').onchange=e=>{if(layers.prio){e.target.checked?layers.prio.addTo(map):map.removeLayer(layers.prio);}};
+document.getElementById('l-site').onchange=e=>{if(layers.site){e.target.checked?layers.site.addTo(map):map.removeLayer(layers.site);}};
+document.getElementById('l-pocket').onchange=e=>{if(layers.pocket){e.target.checked?layers.pocket.addTo(map):map.removeLayer(layers.pocket);}};
+document.getElementById('l-metro').onchange=e=>{if(layers.metro){e.target.checked?layers.metro.addTo(map):map.removeLayer(layers.metro);}};
+document.getElementById('l-bus').onchange=e=>{if(layers.bus){e.target.checked?layers.bus.addTo(map):map.removeLayer(layers.bus);}};
+setTimeout(function(){map.invalidateSize();},300);
+</script></body></html>

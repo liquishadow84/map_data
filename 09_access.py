@@ -661,6 +661,7 @@ na_pts = [[float(b["lat"]), float(b["lon"]), b["neighbourhood"], b["dist_pharmac
           if b["out_of_reach"] >= 2]
 boundary = json.load(open("data/boundary_%s.geojson" % REGION))
 map_html = """<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دسترسی به خدمات — منطقه {rfa} تهران</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -672,7 +673,7 @@ body{{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}}
 .pop{{font-size:12px;line-height:1.7}}
 .lg span{{display:inline-block;width:12px;height:12px;margin-left:4px;border-radius:2px}}
 </style></head><body>
-<div id="head"><b>خدمات به ازای جمعیت — منطقه {rfa} تهران</b></div>
+<div id="head"><b>خدمات به ازای جمعیت — منطقه {rfa} تهران</b> &nbsp;|&nbsp; نقشه پایه: Esri</div>
 <div id="bar" class="lg">رنگ محله = ۴ خدمت به ازای ۱۰ هزار نفر:
 <span style="background:#1a9850"></span>بیش از ۴۵
 <span style="background:#91cf60"></span>۱۸ تا ۴۵
@@ -687,7 +688,7 @@ body{{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}}
 <script>
 var NB={nb}, NA={na}, BD={bd};
 var map=L.map('map').setView({center},13);
-L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; OpenStreetMap'}}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{{z}}/{{y}}/{{x}}',{{maxZoom:19,attribution:'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, &copy; OpenStreetMap contributors, and the GIS User Community'}}).addTo(map);
 function col(v,k){{if(!k)return '#cccccc';return v>45?'#1a9850':v>18?'#91cf60':v>12?'#fee08b':v>8?'#fc8d59':'#d73027';}}
 L.geoJSON(NB,{{style:function(f){{return {{color:'#666',weight:1,fillColor:col(f.properties.per10k,f.properties.known),fillOpacity:.55}};}},
 onEachFeature:function(f,l){{var p=f.properties;var pop=p.known?'جمعیت: '+p.pop.toLocaleString():'جمعیت رسمی: نامعلوم (در رتبه‌بندی سرانه نیست)'+(p.model?' — برآورد مدل: '+p.model.toLocaleString():'');
@@ -768,7 +769,8 @@ if __name__ == "__main__":
     import sys
 
     _root = os.path.dirname(os.path.abspath(__file__))
-    for _script in ("11_network.py", "12_service_gap.py", "13_walk_vulnerability.py"):
+    for _script in ("11_network.py", "12_service_gap.py", "13_walk_vulnerability.py",
+                    "14_decision_support.py", "15_atlas_dashboard.py"):
         _path = os.path.join(_root, _script)
         if os.path.exists(_path):
             print("running", _script)

@@ -166,6 +166,7 @@ boundary = json.load(open("data/boundary_%s.geojson" % REGION))
 
 map_html = """<!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نقشه داده‌های منطقه __RFA__ تهران</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -182,14 +183,14 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 .pop{font-size:12px;line-height:1.7}
 .pop b{font-size:13px}
 </style></head><body>
-<div id="head"><b>داده‌های منطقه __RFA__ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع: OpenStreetMap</div>
+<div id="head"><b>داده‌های منطقه __RFA__ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع داده: OpenStreetMap &nbsp;|&nbsp; نقشه پایه: Esri</div>
 <div id="bar"></div><div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 var DATA=__DATA__, COL=__COL__, BD=__BD__;
 var map=L.map('map').setView(__CENTER__,13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, &copy; OpenStreetMap contributors, and the GIS User Community'}).addTo(map);
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
 map.fitBounds(bd.getBounds());
 var cluster=L.markerClusterGroup({chunkedLoading:true,maxClusterRadius:48});
@@ -254,7 +255,7 @@ tr:nth-child(even){{background:#f7f9fc}}
 .note{{background:#fff8e1;border-right:4px solid #f0ad4e;padding:12px 16px;border-radius:4px}}
 </style></head><body>
 <h1>استخراج داده‌های منطقه {REGION_FA} شهرداری تهران</h1>
-<p>تاریخ تهیه: {date.today().isoformat()} — منبع: OpenStreetMap</p>
+<p>تاریخ تهیه: {date.today().isoformat()} — منبع داده: OpenStreetMap — نقشه پایه: Esri</p>
 <div class="kpi">
 <div><b>{stats['total']:,}</b>مکان دارای نام</div>
 <div><b>{stats['buildings']:,}</b>ساختمان</div>

@@ -13,7 +13,7 @@ from shapely.ops import polygonize, unary_union
 
 PBF = "data/iran.osm.pbf"
 REGION = os.environ.get("REGION", "22")
-RELATIONS = {"22": 6729506, "1": 6728830}
+RELATIONS = {"22": 6729506, "1": 6728830, "17": 6729502}
 REL_ID = RELATIONS[REGION]
 R_EARTH = 6371008.8
 

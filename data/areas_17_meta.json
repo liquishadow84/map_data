@@ -1,0 +1,194 @@
+[
+ {
+  "osm_id": "relation/19816281",
+  "name": "ناحیه ۲",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 3.475,
+  "centroid": [
+   51.36065,
+   35.64897
+  ]
+ },
+ {
+  "osm_id": "relation/21288319",
+  "name": "ناحیه ۳",
+  "level": "10",
+  "place": "quarter",
+  "ref": "",
+  "share_km2": 2.635,
+  "centroid": [
+   51.37328,
+   35.66097
+  ]
+ },
+ {
+  "osm_id": "relation/8321641",
+  "name": "یافت آباد شمالی",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 1.234,
+  "centroid": [
+   51.35049,
+   35.65823
+  ]
+ },
+ {
+  "osm_id": "relation/8321648",
+  "name": "بلورسازی",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.885,
+  "centroid": [
+   51.37894,
+   35.66301
+  ]
+ },
+ {
+  "osm_id": "relation/8321633",
+  "name": "زهتابی",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.833,
+  "centroid": [
+   51.36066,
+   35.64212
+  ]
+ },
+ {
+  "osm_id": "relation/9167421",
+  "name": "وصفنارد",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.651,
+  "centroid": [
+   51.35507,
+   35.64689
+  ]
+ },
+ {
+  "osm_id": "relation/8321645",
+  "name": "امام زاده حسن",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.633,
+  "centroid": [
+   51.36054,
+   35.66546
+  ]
+ },
+ {
+  "osm_id": "relation/8321646",
+  "name": "باغ خزانه",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.619,
+  "centroid": [
+   51.37074,
+   35.66407
+  ]
+ },
+ {
+  "osm_id": "relation/17407535",
+  "name": "زمزم",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.605,
+  "centroid": [
+   51.36945,
+   35.64924
+  ]
+ },
+ {
+  "osm_id": "relation/8321634",
+  "name": "سجاد",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.587,
+  "centroid": [
+   51.35771,
+   35.65481
+  ]
+ },
+ {
+  "osm_id": "relation/8321640",
+  "name": "آذری",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.541,
+  "centroid": [
+   51.35137,
+   35.66691
+  ]
+ },
+ {
+  "osm_id": "relation/8321635",
+  "name": "گلچین",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.509,
+  "centroid": [
+   51.36706,
+   35.65395
+  ]
+ },
+ {
+  "osm_id": "relation/9167420",
+  "name": "ابوذر غربی",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.442,
+  "centroid": [
+   51.35858,
+   35.66057
+  ]
+ },
+ {
+  "osm_id": "relation/8321639",
+  "name": "ابوذر شرقی",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.413,
+  "centroid": [
+   51.36737,
+   35.65924
+  ]
+ },
+ {
+  "osm_id": "relation/8321631",
+  "name": "جلیلی",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.373,
+  "centroid": [
+   51.36171,
+   35.65052
+  ]
+ },
+ {
+  "osm_id": "relation/8321638",
+  "name": "مقدم",
+  "level": "11",
+  "place": "neighbourhood",
+  "ref": "",
+  "share_km2": 0.337,
+  "centroid": [
+   51.37405,
+   35.65716
+  ]
+ }
+]
